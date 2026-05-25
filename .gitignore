@@ -1,0 +1,34 @@
+# =========================================
+# GLOBAL SOVEREIGN NEXUS - MASTER GITIGNORE
+# =========================================
+
+# --- 1. Massive Data Vaults (CRITICAL) ---
+# Blocks the 600MB dataset from crashing the GitHub push
+GSN_Core/data/*.pkl
+Frontend/label_encoder.pkl
+
+# --- 2. Next.js & Node Modules ---
+# Blocks massive local UI build folders and secret keys
+**/node_modules/
+**/.next/
+**/.env.local
+**/.env
+**/.DS_Store
+
+# --- 3. Python & FastAPI Environments ---
+# Blocks local virtual environments and compiled caches
+**/gsn_env/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# --- 4. LaTeX Build Junk ---
+# Keeps the documentation folder pristine (allows .tex and .pdf)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
