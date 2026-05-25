@@ -1,0 +1,35 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.96.5",
+    "@react-three/fiber": "^8.15.19",
+    "@types/three": "^0.159.0",
+    "clsx": "^2.1.1",
+    "next": "14.2.35",
+    "plotly.js-dist-min": "^3.5.0",
+    "react": "^18",
+    "react-dom": "^18",
+    "react-plotly.js": "^2.6.0",
+    "three": "^0.159.0",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/plotly.js": "^3.0.10",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@types/react-plotly.js": "^2.6.4",
+    "postcss": "^8",
+    "puppeteer": "^24.42.0",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  }
+}

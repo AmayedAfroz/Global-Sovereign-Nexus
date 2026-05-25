@@ -1,0 +1,297 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --void: #03050a;
+  --void-edge: #152033;
+  --void-line: #1c2a44;
+  --pulse: #00f2fe;
+  --live: #7df9c2;
+  --alert: #ff3b6b;
+  --warn: #ffb454;
+  --ink-50: #f4f7fb;
+  --ink-200: #a8b8d2;
+  --ink-300: #7387a8;
+  --ink-400: #4d6383;
+  --ink-500: #374863;
+}
+
+html,
+body {
+  background: var(--void);
+  color: var(--ink-200);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--void);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(0, 242, 254, 0.022), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(125, 249, 194, 0.012), transparent 55%);
+}
+
+::selection {
+  background: rgba(0, 242, 254, 0.18);
+  color: var(--ink-50);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(77, 99, 131, 0.35);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(77, 99, 131, 0.6);
+}
+
+/* Plotly hard-resets — strict transparency */
+.js-plotly-plot,
+.js-plotly-plot .plot-container,
+.js-plotly-plot .main-svg,
+.js-plotly-plot .svg-container,
+.js-plotly-plot .bg {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+.js-plotly-plot .modebar {
+  display: none !important;
+}
+
+/* R3F canvas — fill container, transparent */
+canvas.r3f-canvas {
+  display: block;
+  outline: none;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-glow-pulse {
+    text-shadow: 0 0 1px rgba(0, 242, 254, 0.55);
+  }
+  .text-glow-live {
+    text-shadow: 0 0 12px rgba(125, 249, 194, 0.5), 0 0 1px rgba(125, 249, 194, 0.9);
+  }
+  .text-glow-alert {
+    text-shadow: 0 0 1px rgba(255, 0, 60, 0.7);
+  }
+  .text-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .label-mono {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-400);
+  }
+  .active-edge {
+    box-shadow: inset 2px 0 0 0 var(--pulse);
+  }
+  /* Defensive panel chrome — subtle 1px line + tiny corner ticks for depth */
+  .glass-panel {
+    background: rgba(7, 11, 20, 0.65);
+    backdrop-filter: blur(8px) saturate(1.2);
+    -webkit-backdrop-filter: blur(8px) saturate(1.2);
+    border: 1px solid var(--void-edge);
+  }
+  /* HUD ticks at corners — opt-in, more refined than full brackets */
+  .corner-ticks {
+    position: relative;
+  }
+  .corner-ticks::before,
+  .corner-ticks::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    pointer-events: none;
+    border-color: rgba(0, 242, 254, 0.35);
+  }
+  .corner-ticks::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid;
+    border-left: 1px solid;
+  }
+  .corner-ticks::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1px solid;
+    border-right: 1px solid;
+  }
+  /* Hero typography */
+  .font-hero {
+    font-family: var(--font-hero), ui-sans-serif, system-ui;
+    font-stretch: 110%;
+  }
+  /* Static scan line for the 3D viewport overlay */
+  .scan-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 242, 254, 0.06) 50%,
+      transparent 100%
+    );
+    height: 30%;
+    animation: scan-line 5s linear infinite;
+  }
+  /* Faint dotted axis lines for depth */
+  .axis-tick {
+    background-image: linear-gradient(
+      to right,
+      var(--ink-500) 0,
+      var(--ink-500) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+    background-size: 6px 1px;
+    background-repeat: repeat-x;
+  }
+  /* For very small monospace status callouts */
+  .label-micro {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-400);
+  }
+
+  /* ============================== LIQUID GLASS ============================== */
+  /* Primary surface — used by Panel, MetricCard, large containers */
+  .liquid-glass {
+    background: rgba(7, 11, 20, 0.42);
+    backdrop-filter: blur(28px) saturate(1.6);
+    -webkit-backdrop-filter: blur(28px) saturate(1.6);
+    border: 1px solid rgba(168, 184, 210, 0.08);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+      inset 0 0 30px 0 rgba(0, 242, 254, 0.018),
+      0 8px 32px -8px rgba(0, 0, 0, 0.55);
+    position: relative;
+  }
+  /* Subtle top sheen — adds the wet/iridescent feel */
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      transparent 30%,
+      transparent 70%,
+      rgba(0, 242, 254, 0.025) 100%
+    );
+    z-index: 0;
+  }
+  /* Edge — used for tighter chrome (sidebar, statusbar) */
+  .liquid-glass-rail {
+    background: rgba(4, 7, 14, 0.55);
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    border-color: rgba(168, 184, 210, 0.08);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+    position: relative;
+  }
+  /* Compact glass for buttons, pills, inputs */
+  .liquid-glass-btn {
+    background: rgba(11, 18, 32, 0.55);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgba(168, 184, 210, 0.12);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 2px 8px -2px rgba(0, 0, 0, 0.4);
+    transition:
+      background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .liquid-glass-btn:hover:not(:disabled) {
+    background: rgba(20, 30, 52, 0.65);
+    border-color: rgba(0, 242, 254, 0.45);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+      0 0 16px -2px rgba(0, 242, 254, 0.18),
+      0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  }
+  /* Primary CTA — cyan-tinted glass */
+  .liquid-glass-btn-primary {
+    background: rgba(0, 90, 110, 0.35);
+    backdrop-filter: blur(14px) saturate(1.5);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    border: 1px solid rgba(0, 242, 254, 0.55);
+    box-shadow:
+      inset 0 1px 0 0 rgba(0, 242, 254, 0.18),
+      0 0 18px -4px rgba(0, 242, 254, 0.35);
+    transition:
+      background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass-btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.4), transparent);
+    transform: skewX(-20deg);
+    transition: none;
+    pointer-events: none;
+  }
+  .liquid-glass-btn-primary:hover:not(:disabled) {
+    background: rgba(0, 130, 150, 0.45);
+    border-color: rgba(0, 242, 254, 0.85);
+    box-shadow:
+      inset 0 1px 0 0 rgba(0, 242, 254, 0.28),
+      0 0 24px -4px rgba(0, 242, 254, 0.55);
+  }
+  .liquid-glass-btn-primary:hover:not(:disabled)::after {
+    left: 200%;
+    transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Danger CTA */
+  .liquid-glass-btn-danger {
+    background: rgba(90, 0, 25, 0.35);
+    backdrop-filter: blur(14px) saturate(1.5);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    border: 1px solid rgba(255, 59, 107, 0.55);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 59, 107, 0.18),
+      0 0 18px -4px rgba(255, 59, 107, 0.35);
+  }
+  .liquid-glass-btn-danger:hover:not(:disabled) {
+    background: rgba(130, 0, 35, 0.45);
+    border-color: rgba(255, 59, 107, 0.85);
+  }
+  /* Active sidebar item — cyan-tinted glass */
+  .liquid-glass-active {
+    background: rgba(0, 90, 110, 0.28);
+    border-color: transparent;
+    box-shadow:
+      inset 2px 0 0 0 var(--pulse),
+      inset 0 1px 0 0 rgba(0, 242, 254, 0.12);
+  }
+}

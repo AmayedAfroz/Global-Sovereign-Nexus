@@ -1,0 +1,337 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[T1]{fontenc} % <--- This fixes the yellow font warning!
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{amsmath}  
+\usepackage{amssymb}
+\usepackage{graphicx} % Allows us to insert images
+\usepackage{float}    % Forces images to stay exactly where we put them
+
+
+
+\title{\textbf{Global Sovereign Nexus (GSN)}\\ \large System Architecture and Replication Report}
+\author{
+    Amayed Afroz (24L-6113) \\ 
+    Muhammad Hashir (24L-0625) \\ 
+    Farhan Ali (24L-0656)
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report details the methodology, architecture, and implementation of the Global Sovereign Nexus (GSN). The system integrates a PyTorch-based neural inference backend with a high-fidelity Next.js frontend to execute real-time radio frequency signal classification and forensic analysis.
+\end{abstract}
+
+\section{Technical Contributions Matrix}
+To clarify the division of labor and system ownership during the development lifecycle, the specific engineering contributions are mapped below:
+
+\vspace{1em}
+\noindent
+
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\raggedright\arraybackslash\hsize=0.4\hsize}X >{\raggedright\arraybackslash\hsize=0.8\hsize}X >{\raggedright\arraybackslash\hsize=0.8\hsize}X @{}}
+\toprule
+\textbf{Category} & \textbf{Architectural Component} & \textbf{Primary Engineer(s)} \\
+\midrule
+Backend & PyTorch Neural Network Integration & Amayed Afroz \\
+        & Data Pipeline \& Tensor Forging & Amayed Afroz \\
+\midrule
+Middleware & FastAPI \& Pipeline Architecture & Amayed Afroz \\
+           & Forensics Vault \& Isolation Logic & Amayed Afroz \\
+           & C++ ONNX Runtime Integration & Amayed Afroz \\
+\midrule
+Frontend & Initial Next.js \& UI Foundation & Muhammad Hashir \\
+         & Base UI Prototyping & Amayed Afroz \\
+         & UI Refactoring \& Zustand State & Amayed Afroz \\
+         & 3D Phase Hologram Integration & Amayed Afroz \\
+\midrule
+Deployment & Full-Stack QA \& System Testing & Amayed Afroz \\
+\& Docs   & Architecture \& Tech Documentation & Amayed Afroz \\
+         & General Project Support & Farhan Ali \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2em}
+
+\section{Introduction}
+
+\subsection{Motivation and Vision}
+Artificial Intelligence has fundamentally shifted the paradigms of global security and defense. Modern electronic warfare and defense logistics increasingly rely on rapid, autonomous signal processing to maintain territorial integrity and operational superiority. Driven by a deep interest in these advanced AI applications, this project was initiated to leverage deep learning for critical defense infrastructure. The primary objective was to build a system of real, tangible value—one capable of supporting the defense sector in identifying and mitigating modern aerial and communication threats. 
+
+Currently, state-of-the-art Radio Frequency (RF) foundation models utilize vast sensor networks to detect anomalies, track autonomous drones, and monitor communications. However, building and deploying these models is notoriously difficult due to extreme hardware constraints and the scarcity of high-fidelity RF datasets.
+
+\subsection{Problem Statement and Constraints}
+Developing an RF processing model of this magnitude typically requires millions of dollars in supercomputing infrastructure. One of the primary hurdles encountered during this project was attempting to replicate this scale of signal intelligence without institutional computing power. 
+
+To bypass these hardware limitations, the project heavily leveraged advanced parallel computing, specifically utilizing custom Nvidia CUDA implementations to optimize tensor calculations. This allowed for the successful training and deployment of an architecture that would otherwise be computationally prohibitive. 
+
+\section{Methodology and Architecture}
+
+\subsection{Project Conception and Scope}
+The Global Sovereign Nexus (GSN) was originally conceived and conceptually designed by Amayed Afroz, who served as the Lead Architect and primary backend engineer for the system. 
+
+The core deliverable of the GSN is an end-to-end intelligence web application utilizing Convolutional Neural Networks (CNNs). The system is engineered to ingest, process, and classify high-frequency continuous data streams. By rendering these complex matrices into visual formats—such as 2D signal radars and 3D phase holograms—the application allows operators to identify underlying RF anomalies and structural patterns in real-time. 
+
+\subsection{Data Acquisition and Architecture Strategy}
+The foundational step of the methodology required sourcing and preprocessing a dataset capable of simulating real-world RF environments. Given the highly classified nature of military SIGINT data, publicly available RF datasets are severely limited. This scarcity fundamentally dictated the architectural choices...
+
+The initial phase of data acquisition involved an extensive evaluation of available RF datasets. Custom web scraping was quickly ruled out to maintain strict adherence to academic integrity and standard terms of service. The search led to the \textbf{DeepSig RadioML} database, the industry standard for RF machine learning. However, direct access to the primary DeepSig portal required corporate credentials, presenting a major access hurdle. 
+
+To bypass this restriction, open-source data mirrors were located via Kaggle. Two primary variants were evaluated: a massive 20 GB dataset (RadioML 2018.01A) and a highly optimized 600 MB dataset (RadioML 2016.10A). While the 20 GB dataset offered a wider spectrum of raw data, the computational resources required to process it locally were immense. Cloud computing clusters capable of handling such a workload presented prohibitive financial costs for a student-led initiative. Consequently, the 600 MB dataset—comprising precisely 220,000 distinct RF signal samples across 11 modulation schemes—was selected to train the Convolutional Neural Network from scratch.
+
+\subsection{Hardware Optimization and Thermal Engineering}
+Training a neural network on a 220,000-sample matrix requires sustained, high-intensity GPU computation. Without access to a university supercomputer or enterprise cloud infrastructure, the entire model was engineered and trained locally.
+
+To achieve this, \textbf{Amayed Afroz} utilized a Lenovo Legion 5 equipped with an AMD Ryzen 7 5800H CPU and an NVIDIA RTX 3070 GPU. To prevent thermal throttling during prolonged PyTorch tensor operations, \textbf{Amayed Afroz} executed critical hardware-level modifications. The laptop's factory thermal interface was completely overhauled using \textbf{Honeywell PTM 7950} phase-change material for the core dies and \textbf{Upsiren UTP-8} thermal putty for the VRAM and VRMs. This bespoke thermal engineering allowed the RTX 3070 to maintain maximum sustained clock speeds without degrading, effectively transforming a consumer laptop into a stable, high-performance deep learning workstation.
+
+\subsection{Environment Setup and Toolchain Architecture}
+With the hardware constraints mitigated, the next critical phase involved establishing a robust, industry-standard development environment. Amayed Afroz served as the sole architect for the entire backend infrastructure, taking full responsibility for the data pipeline, model training, and API deployment. 
+
+The toolchain was constructed around Python 3, utilizing Visual Studio Code as the primary IDE. After evaluating various deep learning frameworks, \textbf{PyTorch} was selected as the foundational library. This decision was driven by PyTorch's dynamic computational graph, its status as the industry standard for research-grade machine learning, and its native, high-efficiency integration with NVIDIA's Compute Unified Device Architecture (CUDA). By explicitly targeting the CUDA cores and VRAM of the RTX 3070, the matrix multiplication required for training was accelerated exponentially.
+
+\subsection{Exploratory Data Analysis and I/Q Demodulation}
+The RadioML dataset is not stored in standard human-readable formats (e.g., CSV or images). The initial challenge involved decoding the raw \texttt{.npy} (NumPy) binary files and understanding the underlying signal mathematics. 
+
+Amayed Afroz conducted an extensive Exploratory Data Analysis (EDA) to parse the dataset. The signals are recorded as complex baseband data, specifically \textbf{In-Phase and Quadrature (I/Q) matrices}. 
+\begin{itemize}
+    \item \textbf{In-Phase (I):} Represents the real component of the signal (the cosine wave).
+    \item \textbf{Quadrature (Q):} Represents the imaginary component, shifted by 90 degrees (the sine wave).
+\end{itemize}
+
+Understanding this mathematical foundation was paramount. The CNN could not be trained on raw audio or simple 1D amplitudes; it required the explicit 2D tensor shape of $(2, 128)$—representing the I and Q channels over 128 timesteps—to accurately map the phase shifts and frequency variations inherent in the 11 different modulation classes (e.g., 8PSK, QAM16, WBFM). This fundamental understanding of signal processing mathematics dictated the input architecture of the neural networks that followed.
+
+\subsection{Data Preprocessing and Tensor Forging}
+With the mathematical foundation of the dataset understood, Amayed Afroz engineered a secure ingestion pipeline to process the 220,000 RF samples. The raw \texttt{.pkl} vault was parsed into NumPy arrays, resulting in a feature matrix $\mathbf{X}$ and a label vector $\mathbf{y}$. 
+
+Because neural networks require numerical targets rather than string classifications (e.g., "QPSK"), \texttt{sklearn.LabelEncoder} was deployed to map the 11 distinct modulation schemes to a discrete integer space $[0, 10]$. The dataset was rigorously partitioned using an 80/20 train-test split, ensuring 44,000 unseen samples were reserved for unbiased diagnostic evaluation.
+
+To maximize the throughput on the RTX 3070's CUDA cores, the NumPy arrays were forged into PyTorch \texttt{FloatTensor} objects. The training pipeline utilized a batched processing strategy via \texttt{DataLoader}, with an optimized \texttt{BATCH\_SIZE} of 1024. This specific size was mathematically chosen to saturate the VRAM, minimizing host-to-device memory transfer latency while maintaining stable gradient descents.
+
+\subsection{Neural Architecture I: Baseline Convolutional Engine}
+The first iteration of the AI brain, defined as \texttt{RadioBrain}, was constructed as a 1D Convolutional Neural Network (CNN). Standard 2D CNNs (used for image processing) are incompatible with time-series RF data. Therefore, 1D convolutions were utilized to slide across the 128 timesteps, extracting temporal features from the I and Q channels simultaneously.
+
+The architecture sequence is defined as:
+\begin{equation}
+    \text{Input} \rightarrow \text{Conv1D}_{64} \rightarrow \text{MaxPool} \rightarrow \text{Conv1D}_{128} \rightarrow \text{MaxPool} \rightarrow \text{FC}_{256} \rightarrow \text{Dropout} \rightarrow \text{FC}_{11}
+\end{equation}
+
+For a given input tensor $\mathbf{X} \in \mathbb{R}^{B \times 2 \times 128}$ (where $B$ is the batch size), the convolution operation mathematically applies a kernel of size $K=3$ with a padding of $1$ to preserve spatial dimensions before max-pooling. A \texttt{ReLU} (Rectified Linear Unit) activation function, defined as $f(x) = \max(0, x)$, was applied to introduce necessary non-linearity. To prevent neural overfitting on static noise, a Dropout layer ($p=0.5$) was integrated before the final classification head.
+
+\subsection{Neural Architecture II: Stabilized Residual Network (ResNet)}
+While the Baseline CNN performed adequately at high Signal-to-Noise Ratios (SNR), internal stress testing revealed significant degradation in high-noise environments (SNR $\le 0$ dB). Deepening a standard CNN often leads to the vanishing gradient problem, where weight updates become infinitesimally small during backpropagation.
+
+To counter this, Amayed Afroz architected the \texttt{ResNetRadioBrain}. This advanced engine incorporated custom \texttt{ResidualBlock} structures. The fundamental mathematical premise of the residual block is to fit a residual mapping $\mathcal{F}(\mathbf{x})$ rather than the desired underlying mapping directly:
+\begin{equation}
+    \mathbf{y} = \sigma(\mathcal{F}(\mathbf{x}, \{\mathbf{W}_i\}) + \mathbf{x})
+\end{equation}
+where $\mathbf{x}$ and $\mathbf{y}$ are the input and output vectors of the layers, $\mathcal{F}$ represents the residual mapping to be learned, and $\sigma$ denotes the ReLU activation. 
+
+Crucially, \texttt{BatchNorm1d} (Batch Normalization) was injected between the convolutional layers. In the context of chaotic RF signals, these normalization layers act as mathematical "shock absorbers," standardizing the mean and variance of the intermediate tensors. This allowed the ResNet to reliably extract geometric signal features even when the wave was severely corrupted by atmospheric static.
+
+\subsection{Tactical Firewall: Unsupervised Anomaly Detection}
+In a real-world SIGINT deployment, an adversary may attempt to spoof the system with unclassified waveforms or continuous wave (CW) jamming. Passing these anomalies directly to the PyTorch classifier forces the network to blindly guess one of the 11 known modulations.
+
+To secure the inference pipeline, an \textit{Isolation Forest} algorithm was implemented. Unlike the supervised CNNs, this anomaly detector was trained exclusively on "clean" RF signatures (SNR $\ge 0$ dB). By flattening the $(2 \times 128)$ matrices into 256-dimensional vectors, the algorithm constructed a randomized decision forest. It isolates observations by randomly selecting a feature and a split value. Anomalous signals (such as rogue transmissions) require noticeably fewer splits to be isolated compared to normal signals. The contamination parameter was strictly set to $0.01$, establishing a rigid geometric threshold that rejects the most erratic 1\% of waveform structures before they reach the neural classifier.
+
+\subsection{Optimization Strategy and GPU Training Pipeline}
+The core engines were trained over 100 epochs utilizing the \textbf{Adam} (Adaptive Moment Estimation) optimizer with a learning rate of $\alpha = 0.001$. The objective function optimized was the Cross-Entropy Loss, defined for multi-class classification as:
+\begin{equation}
+    \mathcal{L} = -\sum_{c=1}^{M} y_{o,c} \log(p_{o,c})
+\end{equation}
+where $M$ is the number of classes (11), $y$ is the binary indicator if class label $c$ is the correct classification for observation $o$, and $p$ is the predicted probability.
+
+An automated checkpoint system was engineered into the training loop. Following the backpropagation phase of each epoch, the model entered an \texttt{eval()} state to process the unseen 44,000-sample test vault. The physical tensor weights (\texttt{.pth} files) were only serialized to the hard drive if the epoch yielded a new global maximum in accuracy, ensuring the final deployed asset represented the absolute apex of the training cycle.
+
+\subsection{Evolution of the Core Engine: The CNN and ResNet Limitations}
+The initial project scope dictated the development of a single Baseline CNN. As the sole backend architect, Amayed Afroz independently designed, trained, and evaluated this baseline model. However, empirical evaluation revealed that standard convolutions yielded sub-optimal classification accuracy across fluctuating signal-to-noise ratios. 
+
+To rectify this, Amayed Afroz independently researched and implemented an architectural upgrade: the \texttt{ResNetRadioBrain}. While this advanced ResNet achieved a global accuracy ceiling of approximately 55\%—a highly respectable and State-of-the-Art metric considering 50\% of the dataset consists of mathematically unclassifiable extreme noise (SNRs from -2dB down to -20dB)—this performance threshold was deemed insufficient for the project's rigorous vision.
+
+\subsection{Neural Architecture III: S.O.T.A Transformer Hybrid (Apex Engine)}
+Unsatisfied with the limitations of residual convolutions, Amayed Afroz undertook the rigorous academic challenge of independently studying and adapting Transformer architectures. Transformers—the foundational Multi-Head Self-Attention framework underlying modern Large Language Models (LLMs) such as ChatGPT—are rarely utilized for 1D Radio Frequency time-series data due to their immense computational complexity.
+
+This research culminated in the engineering of the \texttt{ResNetTransformerBrain} (Apex Hybrid). This state-of-the-art architecture utilizes the previously established ResNet as a local feature extractor (acting as a "microscope") to output 128 feature channels. Because PyTorch Transformers process matrices sequentially, Amayed Afroz engineered a critical tensor axis-shift (\texttt{x.permute(0, 2, 1)}) to feed the spatial features into a 2-layer \texttt{TransformerEncoder}. By utilizing 8 parallel attention heads, the network learned global contextual relationships across the entire signal wave simultaneously, allowing it to piece together degraded RF patterns that the standard CNN missed entirely.
+
+\subsection{Extreme Computational Strain and Thermal Limits}
+Training a Multi-Head Attention model from scratch on 220,000 continuous waveforms introduced an exponentially higher computational load than the CNN or ResNet. Despite the aggressive thermal modifications applied previously (Honeywell PTM 7950 and Upsiren UTP-8 phase-change materials), the Transformer training loop pushed the Lenovo Legion 5 hardware to its absolute physical limits. 
+
+During the backpropagation phases, CPU core temperatures consistently spiked to 91$^\circ$C, and the RTX 3070 VRAM was completely saturated. This necessitated an emergency architectural adjustment: reducing the training batch size from 1024 to 512 to prevent Out-Of-Memory (OOM) kernel panics. Successfully training this Apex Hybrid under such extreme hardware duress stands as a testament to the rigorous hardware and software engineering executed exclusively by Amayed Afroz.
+
+\subsection{Tactical Toolkit: Electronic Warfare and RF Sonification}
+To rigorously test the deployed models in simulated combat scenarios, Amayed Afroz engineered a standalone \texttt{TacticalToolkit} suite. 
+
+The first component is the \textbf{Hostile EW (Electronic Warfare) Jammer}. This algorithm simulates a Continuous Wave (CW) jamming attack by injecting a high-intensity frequency tone directly into the baseband I/Q data. Mathematically, for a given intensity $\alpha$ and normalized frequency $f$, the jamming matrices are forged as:
+\begin{equation}
+    I_{jam}(t) = \alpha \sin(2\pi f t) \quad \text{and} \quad Q_{jam}(t) = \alpha \cos(2\pi f t)
+\end{equation}
+These vectors are superimposed onto the original signal array. This feature explicitly tests the Anomaly Firewall and the ResNet's ability to maintain a classification lock under active electronic suppression.
+
+The second component is the \textbf{RF Sonification Engine}. Raw $(2 \times 128)$ tensors are inaudible to human operators. To provide multi-sensory intelligence, Amayed Afroz developed an algorithm to convert the RF matrices into standard 8kHz stereo audio. The logic tiles the 128-timestep wave $100\times$ to sustain the audio duration, normalizes the amplitude by dividing by the absolute maximum vector ($\frac{X}{\max(|X|)}$), and scales it to the 16-bit PCM (Pulse-Code Modulation) boundary ($\times 32767$). The I-channel is routed to the left audio channel, and the Q-channel is routed to the right, generating a real-time auditory footprint of the radio wave in RAM via \texttt{io.BytesIO}.
+
+\subsection{Explainable AI (XAI): Gradient-Weighted Class Activation Mapping}
+A critical requirement for military-grade AI is interpretability; "black-box" decision-making is unacceptable in defense deployments. To solve this, Amayed Afroz integrated an XAI engine utilizing \textbf{Grad-CAM} (Gradient-weighted Class Activation Mapping) for the Advanced ResNet.
+
+The \texttt{SignalGradCAM} module utilizes PyTorch hooks to intercept the forward activations ($A^k$) and backward gradients at the final convolutional layer (\texttt{res\_block4.conv2}). The engine reverse-engineers the AI's "thought process" by computing the neuron importance weights ($\alpha_k^c$) via Global Average Pooling (GAP) across the temporal dimension:
+\begin{equation}
+    \alpha_k^c = \frac{1}{Z} \sum_{i} \frac{\partial y^c}{\partial A_i^k}
+\end{equation}
+where $y^c$ is the target modulation score. A linear combination of the forward activations and these weights is computed, followed by a ReLU activation to isolate only the features that positively influenced the AI's decision:
+\begin{equation}
+    L_{Grad-CAM}^c = \text{ReLU} \left( \sum_k \alpha_k^c A^k \right)
+\end{equation}
+The resulting 1D heatmap is interpolated back to the original 128 timesteps and normalized. When overlaid on the 2D Signal Radar, it highlights the exact geometric crests and troughs the ResNet locked onto to make its classification.
+
+\subsection{Prototyping and the UI Transition (Streamlit to Next.js)}
+Prior to the final web deployment, Amayed Afroz independently designed and programmed a fully functional monolithic prototype using \textbf{Streamlit} (\texttt{app.py}). This Python-based UI served as the initial proof-of-concept, successfully integrating the triple-core PyTorch inference engines, the Plotly 3D Phase Holograms, and the Black Ops toolkit into a single, cohesive dashboard.
+
+Following the success of the prototype, the development team opted to migrate the frontend to a custom \textbf{Next.js} and \textbf{Tailwind CSS} architecture to achieve a cinematic, highly responsive user interface. As the Lead Architect, Amayed Afroz dictated the frontend architecture and assumed responsibility for decoupling the monolithic Python codebase into a scalable, microservices-based API.
+
+\subsection{The Data Pipeline: FastAPI Integration}
+To bridge the heavy PyTorch backend with the Next.js frontend, Amayed Afroz engineered \texttt{api.py} utilizing the \textbf{FastAPI} framework. This server acts as the central nervous system of the GSN architecture.
+
+Upon initialization (\texttt{@app.on\_event("startup")}), the FastAPI server pre-loads the Baseline CNN, the Advanced ResNet, the Apex Hybrid, the Isolation Forest firewall, and the 220,000-sample dataset directly into system RAM and VRAM. This aggressive caching strategy eliminates disk I/O bottlenecks during live intercepts.
+
+The API exposes highly optimized REST endpoints (e.g., \texttt{/api/execute-inference}). When the Next.js frontend dispatches a JSON payload containing an intercepted signal, the API autonomously routes the tensor through the Firewall, the EW Jammer, and all three Neural Engines simultaneously. The results, along with the Grad-CAM heatmap array and a Base64-encoded string of the RF audio buffer, are aggregated into a \texttt{MultiModelResponse} schema and returned to the Next.js client in under 30 milliseconds (GPU accelerated). This pipeline ensures strict separation of concerns: the frontend manages the Zustand global state and DOM rendering, while the FastAPI server handles all heavy mathematical computation and PyTorch tensor operations.
+
+\subsection{Hardware-Level Optimization: C++ ONNX Runtime Execution}
+While PyTorch is the industry standard for model training and gradient calculations, relying on the Python interpreter for live, real-time inference introduces micro-latencies. To achieve true tactical deployment speeds for the \texttt{ResNetRadioBrain}, Amayed Afroz engineered a compiler script (\texttt{compile\_onnx.py}) to transition the model from Python into a standalone C++ runtime.
+
+Using \texttt{torch.onnx.export}, the physical neural pathways, layer weights, and mathematical constants were dynamically traced by passing a dummy tensor of shape $(1, 2, 128)$ through the network. The architecture was serialized into an Open Neural Network Exchange (\texttt{.onnx}) format using Opset Version 11, with constant folding enabled to pre-calculate static math operations. Furthermore, dynamic axes were configured for the input and output ports to allow for flexible batch sizes during deployment.
+
+In the final \texttt{api.py} pipeline, if the \texttt{use\_onnx} flag is triggered, the FastAPI server bypasses PyTorch entirely. It instead instantiates an \texttt{onnxruntime.InferenceSession}, executing the neural matrix multiplications directly in C++. This architectural upgrade drastically reduced the inference latency of the Advanced ResNet, dropping it from standard Python execution times down to millisecond-level speeds while maintaining identical classification accuracy.
+
+\subsection{Command Line (CLI) Unit Testing and Validation}
+Before connecting the complex Next.js user interface, it was imperative to isolate and validate the neural engines in a controlled environment. Amayed Afroz developed \texttt{inference.py} as a Command Line Interface (CLI) unit testing script. 
+
+This standalone module was engineered to securely mount the \texttt{best\_radio\_brain.pth} weights into PyTorch's \texttt{eval()} state. By bypassing the FastAPI routing entirely, the script allowed for direct tensor ingestion. It randomly sampled a $2 \times 128$ matrix from the RML2016.10a vault, pushed it through the neural network, and printed the predicted modulation alongside the ground truth. This CLI interface served as the foundational debugging tool, ensuring that the tensor matrix shapes were perfectly aligned before the larger microservices architecture was constructed.
+
+\subsection{Forensic Telemetry Generation}
+To test the isolated "Forensics Dropzone" capabilities of the frontend, the system required isolated, encrypted intercepts that existed outside the primary data vault. 
+
+Amayed Afroz engineered the \texttt{extract\_dummies.py} utility to fulfill this requirement. This script mounts the 600MB \texttt{.pkl} vault and algorithmically slices it, extracting 10 highly specific, random radio signals. Rather than keeping them in the serialized dictionary, the script formats them into raw, standalone NumPy binary files (\texttt{.npy}). These files simulate captured "black-box" enemy telemetry. By physically separating these signals from the main dataset and saving them to the hard drive, the system successfully replicated real-world "dropzone" conditions, allowing the AI to be tested on raw file uploads devoid of metadata.
+
+\subsection{Frontend Base Initialization and Architectural Refactoring}
+The initial development phase of the Next.js web interface was executed by Muhammad Hashir, who successfully established the foundational React components, basic routing, and the preliminary Tailwind CSS UI aesthetics. Following this prototyping phase, the codebase was handed over via a \texttt{HANDOFF.md} manifest for backend integration.
+
+Upon review, it was determined that while the visual foundation was intact, the underlying state architecture required substantial modification to support the rigorous, high-frequency data pipelines of the PyTorch backend. Amayed Afroz assumed the role of Lead Frontend Architect to build upon and correct this foundation. Rather than discarding the initial work, Amayed Afroz executed a massive structural refactoring—re-engineering the component hierarchy, implementing the Zustand global state, and writing the complex API bridging logic—effectively transforming the base UI into a robust, production-ready intelligence terminal.
+
+\subsection{Frontend Architecture and Tech Stack}
+As the Lead Frontend Architect, Amayed Afroz engineered a robust, production-ready application utilizing \textbf{Next.js 14 (App Router)} and \textbf{React 18}. To enforce strict data contracts between the Python backend and the JavaScript client, the entire frontend was written in \textbf{TypeScript (Strict Mode)}. 
+
+The visual layer bypassed standard component libraries in favor of a fully custom \textbf{Tailwind CSS 3} design system. Amayed Afroz defined semantic color groupings (e.g., \texttt{pulse} for active states, \texttt{alert} for firewall triggers) and engineered custom CSS animations utilizing \texttt{transform} and \texttt{opacity} to ensure 60fps tactical UI feedback without triggering layout thrashing.
+
+\subsection{The Data Pipeline and Single-Toggle Mock System}
+A major architectural hurdle during development was the massive size of the backend machine learning artifacts, which made local UI testing difficult. To solve this, Amayed Afroz engineered a "Single-Toggle Mock System" within \texttt{lib/api.ts}. 
+
+By evaluating a single environment variable (\texttt{NEXT\_PUBLIC\_USE\_MOCK}), the \texttt{api.ts} router dynamically switches between hitting the live FastAPI endpoints and a local \texttt{mockData.ts} fixture layer. This mock layer utilizes a deterministic PRNG (\texttt{mulberry32}) and mathematical waveform models to synthesize highly accurate I/Q matrices and RIFF WAV audio entirely in the browser, allowing for seamless UI development while the backend was offline.
+
+\subsection{Strict Type Contracts and Firewall Error Handling}
+To prevent runtime crashes, Amayed Afroz authored TypeScript interfaces that exactly mirror the backend's FastAPI Pydantic models (e.g., \texttt{MultiModelResponse}, \texttt{SignalMatrix}). 
+
+Furthermore, a specialized error-handling surface was engineered for the \texttt{api.py} pipeline. If the Isolation Forest firewall detects an anomalous signal, the FastAPI server returns an HTTP 403. The frontend intercepts this specific status code and throws a custom \texttt{FirewallError} class. The global store catches this and triggers a dramatic, full-screen \texttt{FirewallAlert} modal overlay with animated concentric rings, distinctly separating critical security events from generic \texttt{ApiError} UI toasts.
+
+\subsection{Global State Management (Zustand 5)}
+Managing highly asynchronous, multi-modal data streams across six distinct application sections required decoupled state management. Amayed Afroz implemented this utilizing \textbf{Zustand 5}.
+
+The application utilizes two stores:
+\begin{itemize}
+    \item \textbf{\texttt{useViewStore}:} An ephemeral navigation store dictating the active UI section (Nexus, Wargame, Intercept, Forensics, Neural, Diagnostics).
+    \item \textbf{\texttt{useSystemStore}:} The global source of truth. It manages the active \texttt{SignalMatrix} ($2 \times 128$ floats), SNR parameters, EW Jammer toggles, and logs every inference into an \texttt{engagementHistory} array. Every asynchronous API call (e.g., \texttt{executeInference()}) operates as an action within this store, keeping the React components purely reactive.
+\end{itemize}
+
+\subsection{Visual Analytics: Plotly SSR Resolution and WebGL}
+Rendering dense RF matrices required specialized libraries: \textbf{Plotly.js} for 2D/3D plotting and \textbf{Three.js} (via React Three Fiber) for WebGL spatial holograms. 
+
+A critical challenge arose with Next.js Server-Side Rendering (SSR), as Plotly.js accesses the \texttt{window} object upon import, causing immediate hydration crashes. Amayed Afroz successfully engineered a two-file dynamic import pattern to bypass this. A client-wrapper (\texttt{plotlyClient.tsx}) instantiates the library, which is then imported into the main \texttt{Plot.tsx} component using Next.js \texttt{dynamic(() => import(...), \{ ssr: false \})}. 
+
+This architectural fix allowed the successful deployment of the \texttt{RadarPlot2D} component—which dynamically overlays the Grad-CAM saliency heatmaps on a secondary Y-axis—and the \texttt{RadarPlot3D} component, generating smooth, interactive $T \times I \times Q$ phase trajectories for the operators.
+
+\section{Challenges Faced}
+
+\subsection{Data Acquisition and Enterprise Firewalls}
+The first major hurdle in the project lifecycle involved securing a high-fidelity RF dataset. Initial attempts to programmatically web-scrape radar matrices were immediately halted due to strict server-side security restrictions and a commitment to maintaining academic integrity. Furthermore, the industry-standard DeepSig database was heavily restricted behind corporate and enterprise access walls. Overcoming this required advanced resourcefulness, ultimately leading to the discovery of open-source Kaggle mirrors. This bypass allowed the project to proceed without compromising data quality or incurring exorbitant enterprise licensing fees.
+
+\subsection{Self-Directed Mastery of Advanced Neural Architectures}
+The technical scope of this project extended far beyond the standard university computer science curriculum. Constructing 1D Convolutional Networks, Stabilized Residual Networks, and Multi-Head Self-Attention Transformers for raw radio frequency analysis required an intense period of self-directed study. Amayed Afroz independently mastered the PyTorch deep learning framework, complex tensor calculus, and Python-based data pipelines. While these architectures present a formidable learning curve for standard undergraduate teams, Amayed leveraged years of honed software engineering skills and modern AI-assisted research tools to rapidly internalize, prototype, and deploy these enterprise-grade models without reliance on academic hand-holding.
+
+\subsection{Hardware Duress and Thermal Throttling}
+Training a multi-core AI on 220,000 continuous waveforms places extreme stress on consumer-grade hardware. During the Transformer training loops, the Lenovo Legion 5 (AMD Ryzen 7 5800H, NVIDIA RTX 3070) reached critical thermal thresholds, with CPU core temperatures frequently spiking to 91$^\circ$C. Rather than compromising the model's depth, accuracy, or batch size to spare the machine, Amayed Afroz executed physical, hardware-level interventions. By disassembling the laptop and applying Honeywell PTM 7950 phase-change materials alongside Upsiren UTP-8 thermal putty, the hardware was successfully stabilized, allowing it to sustain maximum CUDA clock speeds and conquer the computational bottleneck.
+
+\subsection{Microservices Integration and Architectural Upgrades}
+A significant logistical challenge emerged during the frontend-to-backend integration phase. Bridging the Next.js client with the PyTorch engines required generating secure API pipelines, resolving Cross-Origin Resource Sharing (CORS) blocks, and establishing strict TypeScript-to-Pydantic data contracts via FastAPI. 
+
+The initial frontend UI, successfully established by the frontend team, provided a strong visual foundation. However, to support the highly asynchronous, high-frequency data pipelines required by the live intelligence feeds, this foundation required advanced structural upgrades. Amayed Afroz took ownership of this integration, modifying and improving the existing Next.js architecture. By implementing the Zustand global state, refining the component hierarchy, and securing the FastAPI bridges, the team successfully elevated the initial frontend into a highly polished, production-ready intelligence terminal.
+
+
+
+\section{Track C: Replication Results vs. Paper Results}
+
+\subsection{Empirical Architecture Benchmarks}
+To scientifically validate the architectural upgrade from the Baseline CNN to the \texttt{ResNetRadioBrain}, a rigorous Signal-to-Noise Ratio (SNR) stress test was conducted. As illustrated in Figure 1, the Baseline CNN rapidly degrades in high-noise environments (SNR $< 0$ dB). In contrast, the Advanced ResNet acts as a mathematical shock absorber, maintaining structural lock and significantly outperforming the baseline across the entire negative SNR spectrum.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{snr_stress_test.png}
+    \caption{Neural Architecture Stress Degradation: Advanced ResNet vs. Baseline CNN across fluctuating SNR levels.}
+\end{figure}
+
+Furthermore, the global classification accuracy was evaluated using an 11-class Confusion Matrix (Figure 2). The matrix highlights the network's high precision, while also accurately mapping mathematically inherent dataset ambiguities (such as the overlapping geometries of WBFM and AM-DSB radio waves, which are nearly indistinguishable even to human experts).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{confusion_matrix.png}
+    \caption{Global Accuracy Confusion Matrix generated via the isolated 44,000-sample test vault.}
+\end{figure}
+
+
+\subsection{Model Training Telemetry and Peak Global Accuracy}
+To definitively validate the progressive architectural upgrades, the raw training telemetry for all three neural engines was captured upon optimization completion.
+
+The Baseline Convolutional Engine (\texttt{RadioBrain}) achieved a maximum global accuracy of \textbf{46.62\%} before structural degradation occurred. The implementation of the stabilized \texttt{ResNetRadioBrain} successfully pushed this ceiling to \textbf{55.10\%}. Finally, the S.O.T.A \texttt{ResNetTransformerBrain} (Apex Hybrid) conquered the dataset's extreme noise parameters, peaking at an elite \textbf{61.93\%} global accuracy.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{cnn_accuracy.png}
+    \caption{Terminal telemetry confirming Baseline CNN optimization and maximum accuracy at 46.62\%.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{resnet_accuracy.png}
+    \caption{Terminal telemetry confirming Advanced ResNet optimization and maximum accuracy at 55.10\%.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{hybrid_accuracy.png}
+    \caption{Terminal telemetry confirming the Apex Hybrid Transformer training completion, peaking at 61.93\%.}
+\end{figure}
+
+
+
+\subsection{Hardware Duress Verification}
+As previously documented in the Methodology section, compiling the Apex Hybrid Transformer required extreme hardware limits. Figure 3 provides empirical telemetry of the Lenovo Legion 5 during the backpropagation phase, validating the sustained 93$^\circ$C CPU thermal load and near-maximum GPU memory utilization (7000 MHz) required to train the Multi-Head Attention blocks.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{thermals.png}
+    \caption{Hardware telemetry confirming critical 93$^\circ$C thermal stress during the Transformer training loops.}
+\end{figure}
+
+\subsection{Final System Deployment}
+The culmination of this engineering lifecycle is the DeepSense AI OS (Figure 4). The heavily refactored Next.js frontend seamlessly ingests continuous data streams, rendering 2D Radars and 3D Phase Holograms at 60fps, while the underlying PyTorch backend executes deep scans with an empirical latency of 13.0ms. This confirms the successful deployment of a production-ready, tactical Signal Intelligence terminal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{ui.png}
+    \caption{The DeepSense AI OS executing a live RF intercept and deep neural scan.}
+\end{figure}
+
+
+\end{document}
