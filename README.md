@@ -64,3 +64,16 @@ The terminal requires a secure handshake to access the tactical UI. You may auth
 
 ## 8. Architecture Documentation
 For comprehensive details regarding the signal mathematics, hardware thermal telemetry, model training loss curves, and system testing, please review the complete engineering report located in the root directory: **`Latex_Report.pdf`**.
+
+
+## 9. Licensing & Commercial Use
+The Global Sovereign Nexus (GSN) is available under a dual-licensing model.
+
+**Open Source (SSPL):**
+This project is open-source and released under the **Server Side Public License (SSPL) v1**. You are free to use, modify, and distribute this software for personal or educational purposes. However, if you offer this software as a service to third parties, the SSPL strictly requires you to open-source the entirety of your surrounding service architecture.
+
+**Proprietary Commercial License:**
+Entities wishing to integrate the GSN into proprietary, closed-source, or commercial production environments without complying with the SSPL must obtain a separate Commercial License. 
+
+*For commercial licensing inquiries, contact Amayed Afroz directly.*
+
